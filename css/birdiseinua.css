@@ -1,0 +1,441 @@
+:root {
+  color-scheme: light;
+  --atzealdea: #f3f5f8;
+  --azalera: #ffffff;
+  --testu-kolorea: #252b36;
+  --testu-bigarrena: #667085;
+  --ertza: #d9e0e8;
+  --gorria: #d7353f;
+  --itzala: 0 8px 24px rgba(27, 39, 56, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--atzealdea);
+  color: var(--testu-kolorea);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.iluna {
+  color-scheme: dark;
+  --atzealdea: #151922;
+  --azalera: #202633;
+  --testu-kolorea: #eef2f8;
+  --testu-bigarrena: #b4becd;
+  --ertza: #394354;
+  --itzala: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+header {
+  padding: 18px 24px;
+  background: linear-gradient(120deg, #c92435, #ed5548);
+  color: #fff;
+  box-shadow: var(--itzala);
+}
+
+header h1 {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.edukiontzi-nagusia {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  width: min(1200px, calc(100% - 32px));
+  margin: 24px auto;
+}
+
+#menu-nagusia {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: start;
+  padding: 12px;
+  background: var(--azalera);
+  border: 1px solid var(--ertza);
+  border-radius: 16px;
+  box-shadow: var(--itzala);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#menu-nagusia button {
+  padding: 10px 12px;
+  color: var(--testu-kolorea);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+}
+
+#menu-nagusia button:hover,
+#menu-nagusia button.active {
+  color: #fff;
+  background: var(--gorria);
+}
+
+main,
+.kutxa,
+.eskuin-zutabea {
+  min-width: 0;
+}
+
+.atala > h2 {
+  margin-top: 0;
+}
+
+.kutxa,
+.eskuin-zutabea {
+  padding: 18px;
+  background: var(--azalera);
+  border: 1px solid var(--ertza);
+  border-radius: 14px;
+  box-shadow: var(--itzala);
+}
+
+.ezkutuan {
+  display: none !important;
+}
+
+.bi-zutabea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.ezker-zutabea {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+
+.item-txartela {
+  min-width: 0;
+  padding: 14px;
+  overflow: hidden;
+  background: var(--azalera);
+  border: 2px solid var(--mota-kolorea, var(--ertza));
+  border-top: 7px solid var(--mota-kolorea, var(--gorria));
+  border-radius: 14px;
+  box-shadow: var(--itzala);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.item-txartela:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(20, 32, 48, 0.18);
+}
+
+.item-txartela.hautatuta {
+  outline: 3px solid var(--mota-kolorea, var(--gorria));
+  outline-offset: 2px;
+}
+
+.item-txartela img {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 110px;
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
+
+.item-txartela h4 {
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.item-txartela p {
+  margin: 5px 0;
+}
+
+.item-motak,
+.mota-badgeak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mota-badgea {
+  display: inline-block;
+  padding: 2px 9px;
+  color: #fff;
+  background: var(--badge-mota-kolorea, #777);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+.pokemon-xehetasun-kaxa {
+  border-top: 7px solid var(--mota-kolorea, var(--gorria));
+}
+
+.pokemon-xehetasun-kaxa > h3 {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--mota-kolorea, var(--ertza));
+}
+
+.xehetasun-irudia {
+  display: block;
+  width: min(180px, 100%);
+  height: 160px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.pokemon-gehigarriak {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.pokemon-audio-atala,
+.bilakaera-atala {
+  padding: 12px;
+  background: var(--atzealdea);
+  border: 1px solid var(--ertza);
+  border-radius: 12px;
+}
+
+.pokemon-audio-atala h4,
+.bilakaera-atala h4 {
+  margin: 0 0 8px;
+}
+
+.pokemon-audio-egoera {
+  margin: 5px 0 0;
+  color: var(--testu-bigarrena);
+  font-size: 0.9rem;
+}
+
+.bilakaera-katea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.bilakaera-fasea {
+  display: flex;
+  min-width: 82px;
+  flex-direction: column;
+  align-items: center;
+  color: var(--testu-kolorea);
+  font-size: 0.82rem;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.bilakaera-fasea img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.botoi-nagusia,
+.botoi-arriskua,
+.pokemon-soinua-botoia {
+  padding: 9px 14px;
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.botoi-nagusia {
+  background: #3478c8;
+}
+
+.botoi-arriskua {
+  background: #c93442;
+}
+
+.pokemon-soinua-botoia {
+  background: #317bce;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  padding: 8px 10px;
+  color: var(--testu-kolorea);
+  background: var(--azalera);
+  border: 1px solid var(--ertza);
+  border-radius: 8px;
+}
+
+label {
+  color: var(--testu-kolorea);
+}
+
+.kontrolak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.kontrolak label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kudeatu-txartela {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0;
+  padding: 14px;
+  background: var(--azalera);
+  border: 1px solid var(--ertza);
+  border-left: 5px solid var(--gorria);
+  border-radius: 12px;
+}
+
+.kudeatu-txartela img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.estatistika-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.estatistika-grid .kutxa {
+  box-shadow: none;
+}
+
+.grafiko-bilgarria {
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.grafiko-bilgarria canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+footer {
+  padding: 12px 20px 20px;
+  color: var(--testu-bigarrena);
+  text-align: center;
+}
+
+.notifikazio-edukiontzia {
+  position: fixed;
+  z-index: 1000;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  max-width: min(380px, calc(100vw - 32px));
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notifikazioa {
+  padding: 12px 16px;
+  color: #fff;
+  background: #386b9e;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  animation: notifikazioa-sartu 0.2s ease-out;
+}
+
+.notifikazioa-arrakasta {
+  background: #258257;
+}
+
+.notifikazioa-errorea {
+  background: #c93442;
+}
+
+.notifikazioa-info {
+  background: #386b9e;
+}
+
+.notifikazioa.desagertzen {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes notifikazioa-sartu {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .edukiontzi-nagusia {
+    grid-template-columns: 1fr;
+  }
+
+  #menu-nagusia {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  #menu-nagusia button {
+    flex: 0 0 auto;
+  }
+
+  .bi-zutabea {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .edukiontzi-nagusia {
+    width: calc(100% - 20px);
+    margin: 12px auto;
+  }
+
+  .item-txartela {
+    padding: 10px;
+  }
+
+  .kudeatu-txartela {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

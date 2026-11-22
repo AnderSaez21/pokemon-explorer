@@ -78,6 +78,7 @@ function konfiguratuBilatzailea() {
       emaitzakDiv.innerHTML = bilaketaEmaitzak
         .map((item) => item.toHTML())
         .join("");
+      hobetuPokemonZerrenda(emaitzakDiv, bilaketaEmaitzak);
     } catch (errorea) {
       egoeraP.textContent = errorea.message;
     }
@@ -97,6 +98,7 @@ function konfiguratuBilatzailea() {
     if (!hautatutakoItema) return;
 
     xehetasunakDiv.innerHTML = hautatutakoItema.toXehetasunHTML(true);
+    prestatuPokemonXehetasunak(xehetasunakDiv, hautatutakoItema);
 
     document
       .getElementById("gorde-bilduman-btn")
@@ -105,21 +107,30 @@ function konfiguratuBilatzailea() {
           document.getElementById("balorazioa-input").value
         );
         const iruzkina = document.getElementById("iruzkina-input").value;
-        const mezua = document.getElementById("gorde-mezua");
 
         if (balorazioa < 1 || balorazioa > 5) {
-          mezua.textContent = "Balorazioak 1 eta 5 artekoa izan behar du.";
+          erakutsiNotifikazioa(
+            "Balorazioak 1 eta 5 artekoa izan behar du.",
+            "errorea"
+          );
           return;
         }
 
-        hautatutakoItema.balorazioa = balorazioa;
-        hautatutakoItema.iruzkina = iruzkina;
-        hautatutakoItema.gordetakoData = new Date().toISOString();
+        try {
+          hautatutakoItema.balorazioa = balorazioa;
+          hautatutakoItema.iruzkina = iruzkina;
+          hautatutakoItema.gordetakoData = new Date().toISOString();
 
-        const gordeta = bildumaStorage.gorde(hautatutakoItema);
-        mezua.textContent = gordeta
-          ? "Bilduman gorde da!"
-          : "Pokemon hau badago zure bilduman.";
+          const gordeta = bildumaStorage.gorde(hautatutakoItema);
+          erakutsiNotifikazioa(
+            gordeta
+              ? "Bilduman gorde da!"
+              : "Pokemon hau badago zure bilduman.",
+            gordeta ? "arrakasta" : "info"
+          );
+        } catch (errorea) {
+          erakutsiNotifikazioa("Ezin izan da Pokemon-a gorde.", "errorea");
+        }
       });
   });
 }
@@ -150,6 +161,10 @@ function konfiguratuBilduma() {
       if (item) {
         document.getElementById("bilduma-xehetasunak").innerHTML =
           item.toXehetasunHTML(false);
+        prestatuPokemonXehetasunak(
+          document.getElementById("bilduma-xehetasunak"),
+          item
+        );
       }
     });
 }
@@ -191,6 +206,7 @@ function erakutsiBilduma() {
 
   // map()
   zerrendaDiv.innerHTML = itemak.map((p) => p.toHTML()).join("");
+  hobetuPokemonZerrenda(zerrendaDiv, itemak);
 }
 
 // 3. URRATSA: BILDUMA KUDEATU
@@ -220,7 +236,7 @@ function konfiguratuKudeatu() {
         item.balorazioa = balBerria;
         item.iruzkina = iruzkinBerria;
         bildumaStorage.eguneratu(item);
-        alert("Aldaketak gorde dira!");
+        erakutsiNotifikazioa("Aldaketak gorde dira!", "arrakasta");
         erakutsiKudeatu();
       }
     }
@@ -273,6 +289,7 @@ function eguneratuEstatistikak() {
 
   if (itemak.length === 0) {
     edukiontzia.innerHTML = "<p>Oraindik ez dago Pokemonik bilduman.</p>";
+    marraztuMotakGrafikoa(itemak);
     return;
   }
 
@@ -332,6 +349,7 @@ function eguneratuEstatistikak() {
       <ul style="margin-left: 20px; margin-top: 8px;">${motakZerrenda}</ul>
     </div>
   `;
+  marraztuMotakGrafikoa(itemak);
 }
 
 // 5. URRATSA: EZARPENAK
